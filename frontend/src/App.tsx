@@ -16,7 +16,7 @@ interface ServerStatus {
 const LANGUAGES: { code: LangCode; name: string; native: string; flag: string }[] = [
   { code: 'a', name: 'American English', native: 'English (US)', flag: '????' },
   { code: 'b', name: 'British English', native: 'English (UK)', flag: '????' },
-  { code: 'f', name: 'French', native: 'Français', flag: '????' },
+  { code: 'f', name: 'French', native: 'Franï¿½ais', flag: '????' },
   { code: 'h', name: 'Hindi', native: '??????', flag: '????' },
   { code: 'i', name: 'Italian', native: 'Italiano', flag: '????' },
   { code: 'j', name: 'Japanese', native: '???', flag: '????' },
@@ -26,9 +26,9 @@ const LANGUAGES: { code: LangCode; name: string; native: string; flag: string }[
 const SAMPLE_TEXT: Record<LangCode, string> = {
   a: 'Hey there! Welcome to Vaccent. This is a quick sample in American English.',
   b: 'Hello from London! Welcome to Vaccent. This is a quick sample in British English.',
-  f: 'Bonjour ! Bienvenue sur Vaccent. Voici un court exemple en français.',
+  f: 'Bonjour ! Bienvenue sur Vaccent. Voici un court exemple en franï¿½ais.',
   h: '??????! Vaccent ??? ???? ?????? ??? ?? ?????? ??? ?? ???? ?? ?????? ???',
-  i: 'Ciao! Benvenuto su Vaccent. Questo è un breve esempio in italiano.',
+  i: 'Ciao! Benvenuto su Vaccent. Questo ï¿½ un breve esempio in italiano.',
   j: '?????!Vaccent??????????????????????',
   z: '??!???? Vaccent???????????',
 };
@@ -94,7 +94,6 @@ function App() {
     setSelectedVoice((current) => filtered.some((voice) => voice.id === current) ? current : (filtered[0]?.id ?? ''));
     setText(SAMPLE_TEXT[selectedLangCode]);
   }, [selectedLangCode]);
-
   useEffect(() => {
     if (serverStatus.status === 'unknown' || isLoadingStatus) return;
     if (serverStatus.status === 'loaded' && serverStatus.lang_code === selectedLangCode) {
@@ -307,20 +306,20 @@ function App() {
           <div className="speed-control">
             <div className="speed-label">
               <label htmlFor="speed-slider">SPEECH SPEED</label>
-              <span className="speed-number">{speed.toFixed(1)}<small>×</small></span>
+              <span className="speed-number">{speed.toFixed(1)}<small>ï¿½</small></span>
             </div>
             <input id="speed-slider" type="range" min="0.5" max="2.0" step="0.1" value={speed} onChange={(event) => setSpeed(parseFloat(event.target.value))} disabled={isLoadingSpeech || isSwitchingLanguage || !modelReady} />
             <div className="range-labels"><span>Slower</span><span>Natural</span><span>Faster</span></div>
           </div>
 
-          {error && <div className="error-banner" role="alert"><span>!</span><p>{error}</p><button type="button" onClick={() => setError(null)} aria-label="Dismiss error">×</button></div>}
+          {error && <div className="error-banner" role="alert"><span>!</span><p>{error}</p><button type="button" onClick={() => setError(null)} aria-label="Dismiss error">ï¿½</button></div>}
 
           <button className="generate-button" type="button" onClick={handleGenerateSpeech} disabled={!canGenerate}>
             <span className="generate-icon">{isLoadingSpeech ? <span className="spinner" /> : '?'}</span>
             <span>{isLoadingSpeech ? 'Creating your audio...' : isSwitchingLanguage ? 'Preparing language model...' : 'Generate speech'}</span>
             {!isLoadingSpeech && <span className="button-arrow">?</span>}
           </button>
-          <p className="generate-note">{isSwitchingLanguage ? 'The selected language model is being prepared. This can take a moment.' : 'Your audio will appear below when it’s ready.'}</p>
+          <p className="generate-note">{isSwitchingLanguage ? 'The selected language model is being prepared. This can take a moment.' : 'Your audio will appear below when itï¿½s ready.'}</p>
 
           {audioUrl && !isLoadingSpeech && (
             <section className="audio-result" aria-label="Generated audio">
@@ -340,7 +339,7 @@ function App() {
       </main>
 
       <footer className="footer">
-        <span>© {new Date().getFullYear()} Vaccent</span>
+        <span>ï¿½ {new Date().getFullYear()} Vaccent</span>
         <span>MADE FOR THE LOVE OF LANGUAGE <span className="footer-heart">?</span></span>
       </footer>
     </div>
