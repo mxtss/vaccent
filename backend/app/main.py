@@ -42,15 +42,15 @@ app = FastAPI(
 )
 
 # Use specific origins instead of ["*"] in production for better security.
+import os
+
 origins = [
-    "http://localhost",         # Base localhost
-    "http://localhost:3000",    # Default port for Create React App
-    "http://localhost:5173",    # Default port for Vite
-    "http://127.0.0.1:3000",    # Explicit IP version
-    "http://127.0.0.1:5173",    # Explicit IP version
-    # Add the URL of your deployed frontend application here if applicable
-    # e.g., "https://your-frontend-domain.com"
+    "http://localhost:3000",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    os.getenv("FRONTEND_ORIGIN", ""),
 ]
+origins = [origin for origin in origins if origin]
 
 app.add_middleware(
     CORSMiddleware,
