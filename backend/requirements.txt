@@ -1,0 +1,8 @@
+﻿fastapi>=0.90.0
+uvicorn[standard]>=0.20.0
+kokoro>=0.9.2 # Make sure you have the correct version specifier
+soundfile>=0.12.0
+numpy>=1.20.0
+pydantic>=1.10.0
+aiofiles>=22.1.0 # Often useful with StreamingResponse, though we might use BytesIO directly
+pydub>=0.25.0
