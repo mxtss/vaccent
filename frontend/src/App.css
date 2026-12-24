@@ -14,7 +14,11 @@ body {
   min-height: 100vh;
   background: #0c0d11;
   color: #f3f1ec;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+}
+
+button, textarea, select, input {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
 }
 
 button, textarea, select, input {
