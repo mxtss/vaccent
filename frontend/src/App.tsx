@@ -222,130 +222,138 @@ function App() {
 
   const statusClass = modelReady ? 'ready' : (isSwitchingLanguage || isLoadingStatus ? 'working' : 'offline');
 
-  return (
-    <div className="app-shell">
-      <div className="ambient ambient-one" />
-      <div className="ambient ambient-two" />
+  
+return (
+  <div className="app-shell">
+    <div className="ambient ambient-one" />
+    <div className="ambient ambient-two" />
 
-      <header className="topbar">
-        <a className="brand" href="#" aria-label="Vaccent home">
-          <span className="brand-mark"><span /></span>
-          <span className="brand-name">vaccent<span className="brand-period">.</span></span>
-        </a>
-        <div className="topbar-right">
-          <span className={`status-pill ${statusClass}`}>
-            <span className="status-dot" />
-            {statusLabel}
-          </span>
-          <a className="docs-link" href={`${API_BASE_URL}/docs`} target="_blank" rel="noopener noreferrer">API docs ?</a>
+    <header className="topbar">
+      <a className="brand" href="#" aria-label="Vaccent home">
+        <span className="brand-mark"><span /></span>
+        <span className="brand-name">vaccent<span className="brand-period">.</span></span>
+      </a>
+      <div className="topbar-right">
+        <span className={`status-pill ${statusClass}`}>
+          <span className="status-dot" />
+          {statusLabel}
+        </span>
+        <a className="docs-link" href={`${API_BASE_URL}/docs`} target="_blank" rel="noopener noreferrer">API docs</a>
+      </div>
+    </header>
+
+    <main className="workspace">
+      <section className="intro">
+        <div className="eyebrow"><span className="eyebrow-line" /> YOUR WORDS, WITH A VOICE</div>
+        <h1>Give your words<br /><span>a voice.</span></h1>
+        <p className="intro-copy">Turn text into natural-sounding speech. Choose a language, find your voice, and let Vaccent do the talking.</p>
+      </section>
+
+      <section className="studio-card" aria-label="Text to speech studio">
+        <div className="studio-heading">
+          <div>
+            <div className="section-kicker">THE STUDIO</div>
+            <h2>Create your audio</h2>
+          </div>
+          <span className="studio-tag">TEXT TO SPEECH</span>
         </div>
-      </header>
 
-      <main className="workspace">
-        <section className="intro">
-          <div className="eyebrow"><span className="eyebrow-line" /> YOUR WORDS, WITH A VOICE</div>
-          <h1>Give your words<br /><span>a voice.</span></h1>
-          <p className="intro-copy">Turn text into natural-sounding speech. Choose a language, find your voice, and let Vaccent do the talking.</p>
-        </section>
-
-        <section className="studio-card" aria-label="Text to speech studio">
-          <div className="studio-heading">
-            <div>
-              <div className="section-kicker">THE STUDIO</div>
-              <h2>Create your audio</h2>
-            </div>
-            <span className="studio-tag">TEXT TO SPEECH <span>?</span></span>
+        <div className="text-panel">
+          <div className="field-heading">
+            <label htmlFor="text-input">Your script</label>
+            <span className="character-count">{text.length.toLocaleString()} <span>characters</span></span>
           </div>
-
-          <div className="text-panel">
-            <div className="field-heading">
-              <label htmlFor="text-input">Your script</label>
-              <span className="character-count">{text.length.toLocaleString()} <span>characters</span></span>
-            </div>
-            <textarea
-              id="text-input"
-              value={text}
-              onChange={(event) => setText(event.target.value)}
-              rows={7}
-              placeholder="Type or paste the text you want to bring to life..."
-              disabled={isLoadingSpeech || isSwitchingLanguage || !modelReady}
-            />
-            <div className="text-panel-footer">
-              <span>? &nbsp;Tip: punctuation helps create more natural pauses.</span>
-              <button type="button" className="text-action" onClick={() => setText('')} disabled={!text || isLoadingSpeech}>Clear text</button>
-            </div>
+          <textarea
+            id="text-input"
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+            rows={7}
+            placeholder="Type or paste the text you want to bring to life..."
+            disabled={isLoadingSpeech || isSwitchingLanguage || !modelReady}
+          />
+          <div className="text-panel-footer">
+            <span>Tip: punctuation helps create more natural pauses.</span>
+            <button type="button" className="text-action" onClick={() => setText('')} disabled={!text || isLoadingSpeech}>Clear text</button>
           </div>
-
-          <div className="settings-grid">
-            <div className="setting-field">
-              <label htmlFor="language-select">LANGUAGE</label>
-              <div className="select-wrap">
-                <span className="select-emoji">{selectedLanguage.flag}</span>
-                <select id="language-select" value={selectedLangCode} onChange={(event) => setSelectedLangCode(event.target.value as LangCode)} disabled={isSwitchingLanguage || isLoadingStatus || isLoadingSpeech}>
-                  {LANGUAGES.map((language) => <option key={language.code} value={language.code}>{language.name}</option>)}
-                </select>
-                <span className="select-chevron">?</span>
-              </div>
-              <span className="field-hint">{selectedLanguage.native}</span>
-            </div>
-
-            <div className="setting-field">
-              <label htmlFor="voice-select">VOICE</label>
-              <div className="select-wrap">
-                <span className="voice-symbol">?</span>
-                <select id="voice-select" value={selectedVoice} onChange={(event) => setSelectedVoice(event.target.value)} disabled={isLoadingSpeech || isSwitchingLanguage || availableVoices.length === 0 || !modelReady}>
-                  {availableVoices.length === 0
-                    ? <option value="">{modelReady ? 'No voices available' : 'Waiting for model...'}</option>
-                    : availableVoices.map((voice) => <option key={voice.id} value={voice.id}>{voice.name}</option>)}
-                </select>
-                <span className="select-chevron">?</span>
-              </div>
-              <span className="field-hint">{availableVoices.length} {availableVoices.length === 1 ? 'voice' : 'voices'} available</span>
-            </div>
-          </div>
-
-          <div className="speed-control">
-            <div className="speed-label">
-              <label htmlFor="speed-slider">SPEECH SPEED</label>
-              <span className="speed-number">{speed.toFixed(1)}<small>�</small></span>
-            </div>
-            <input id="speed-slider" type="range" min="0.5" max="2.0" step="0.1" value={speed} onChange={(event) => setSpeed(parseFloat(event.target.value))} disabled={isLoadingSpeech || isSwitchingLanguage || !modelReady} />
-            <div className="range-labels"><span>Slower</span><span>Natural</span><span>Faster</span></div>
-          </div>
-
-          {error && <div className="error-banner" role="alert"><span>!</span><p>{error}</p><button type="button" onClick={() => setError(null)} aria-label="Dismiss error">�</button></div>}
-
-          <button className="generate-button" type="button" onClick={handleGenerateSpeech} disabled={!canGenerate}>
-            <span className="generate-icon">{isLoadingSpeech ? <span className="spinner" /> : '?'}</span>
-            <span>{isLoadingSpeech ? 'Creating your audio...' : isSwitchingLanguage ? 'Preparing language model...' : 'Generate speech'}</span>
-            {!isLoadingSpeech && <span className="button-arrow">?</span>}
-          </button>
-          <p className="generate-note">{isSwitchingLanguage ? 'The selected language model is being prepared. This can take a moment.' : 'Your audio will appear below when it�s ready.'}</p>
-
-          {audioUrl && !isLoadingSpeech && (
-            <section className="audio-result" aria-label="Generated audio">
-              <div className="result-heading">
-                <div className="result-icon">?</div>
-                <div><span className="section-kicker">READY TO PLAY</span><h3>Your audio is ready</h3></div>
-                <a className="download-link" href={audioUrl} download={`vaccent-${selectedLangCode}-audio.${'mp3'}`}>? <span>Download</span></a>
-              </div>
-              <audio controls src={audioUrl} key={audioUrl}>Your browser does not support audio playback.</audio>
-            </section>
-          )}
-        </section>
-
-        <div className="below-note">
-          <span>?</span> Powered by open-source speech synthesis.
         </div>
-      </main>
 
-      <footer className="footer">
-        <span>� {new Date().getFullYear()} Vaccent</span>
-        <span>MADE FOR THE LOVE OF LANGUAGE <span className="footer-heart">?</span></span>
-      </footer>
-    </div>
-  );
+        <div className="settings-grid">
+          <div className="setting-field">
+            <label htmlFor="language-select">LANGUAGE</label>
+            <div className="select-wrap">
+              <span className="select-emoji">{selectedLanguage.flag}</span>
+              <select id="language-select" value={selectedLangCode} onChange={(event) => setSelectedLangCode(event.target.value as LangCode)} disabled={isSwitchingLanguage || isLoadingStatus || isLoadingSpeech}>
+                {LANGUAGES.map((language) => <option key={language.code} value={language.code}>{language.name}</option>)}
+              </select>
+              <span className="select-chevron" aria-hidden="true" />
+            </div>
+            <span className="field-hint">{selectedLanguage.native}</span>
+          </div>
+
+          <div className="setting-field">
+            <label htmlFor="voice-select">VOICE</label>
+            <div className="select-wrap">
+              <span className="voice-symbol" aria-hidden="true">Voice</span>
+              <select id="voice-select" value={selectedVoice} onChange={(event) => setSelectedVoice(event.target.value)} disabled={isLoadingSpeech || isSwitchingLanguage || availableVoices.length === 0 || !modelReady}>
+                {availableVoices.length === 0
+                  ? <option value="">{modelReady ? 'No voices available' : 'Waiting for model...'}</option>
+                  : availableVoices.map((voice) => <option key={voice.id} value={voice.id}>{voice.name}</option>)}
+              </select>
+              <span className="select-chevron" aria-hidden="true" />
+            </div>
+            <span className="field-hint">{availableVoices.length} {availableVoices.length === 1 ? 'voice' : 'voices'} available</span>
+          </div>
+        </div>
+
+        <div className="speed-control">
+          <div className="speed-label">
+            <label htmlFor="speed-slider">SPEECH SPEED</label>
+            <span className="speed-number">{speed.toFixed(1)}<small>x</small></span>
+          </div>
+          <input id="speed-slider" type="range" min="0.5" max="2.0" step="0.1" value={speed} onChange={(event) => setSpeed(parseFloat(event.target.value))} disabled={isLoadingSpeech || isSwitchingLanguage || !modelReady} />
+          <div className="range-labels"><span>Slower</span><span>Natural</span><span>Faster</span></div>
+        </div>
+
+        {error && (
+          <div className="error-banner" role="alert">
+            <span>!</span>
+            <p>{error}</p>
+            <button type="button" onClick={() => setError(null)} aria-label="Dismiss error">x</button>
+          </div>
+        )}
+
+        <button className="generate-button" type="button" onClick={handleGenerateSpeech} disabled={!canGenerate}>
+          <span className="generate-icon">{isLoadingSpeech ? <span className="spinner" /> : 'Play'}</span>
+          <span>{isLoadingSpeech ? 'Creating your audio...' : isSwitchingLanguage ? 'Preparing language model...' : 'Generate speech'}</span>
+          {!isLoadingSpeech && <span className="button-arrow" aria-hidden="true">→</span>}
+        </button>
+        <p className="generate-note">{isSwitchingLanguage ? 'The selected language model is being prepared. This can take a moment.' : 'Your audio will appear below when it is ready.'}</p>
+
+        {audioUrl && !isLoadingSpeech && (
+          <section className="audio-result" aria-label="Generated audio">
+            <div className="result-heading">
+              <div className="result-icon">Audio</div>
+              <div><span className="section-kicker">READY TO PLAY</span><h3>Your audio is ready</h3></div>
+              <a className="download-link" href={audioUrl} download={`vaccent-${selectedLangCode}-audio.mp3`}>
+                Download
+              </a>
+            </div>
+            <audio controls src={audioUrl} key={audioUrl}>Your browser does not support audio playback.</audio>
+          </section>
+        )}
+      </section>
+
+      <div className="below-note">
+        Powered by open-source speech synthesis.
+      </div>
+    </main>
+
+    <footer className="footer">
+      <span>{new Date().getFullYear()} Vaccent</span>
+      <span>MADE FOR THE LOVE OF LANGUAGE <span className="footer-heart">♥</span></span>
+    </footer>
+  </div>
+);
 }
 
 export default App;
-

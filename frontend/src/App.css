@@ -317,7 +317,15 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
 }
 .select-wrap select:disabled { cursor: not-allowed; opacity: .55; }
 .select-wrap option { background: #191c1e; color: #f3f1ec; }
-.select-chevron { color: #8c9288; pointer-events: none; font-size: 17px; }
+.select-chevron {
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid #8c9288;
+  border-bottom: 1.5px solid #8c9288;
+  transform: rotate(45deg);
+  pointer-events: none;
+  margin-top: -4px;
+}
 
 .field-hint {
   display: block;
