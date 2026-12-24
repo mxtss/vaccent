@@ -13,24 +13,25 @@ interface ServerStatus {
   lang_code: LangCode | null;
 }
 
+
 const LANGUAGES: { code: LangCode; name: string; native: string; flag: string }[] = [
-  { code: 'a', name: 'American English', native: 'English (US)', flag: '????' },
-  { code: 'b', name: 'British English', native: 'English (UK)', flag: '????' },
-  { code: 'f', name: 'French', native: 'Fran�ais', flag: '????' },
-  { code: 'h', name: 'Hindi', native: '??????', flag: '????' },
-  { code: 'i', name: 'Italian', native: 'Italiano', flag: '????' },
-  { code: 'j', name: 'Japanese', native: '???', flag: '????' },
-  { code: 'z', name: 'Mandarin Chinese', native: '??', flag: '????' },
+  { code: 'a', name: 'American English', native: 'English (US)', flag: 'US' },
+  { code: 'b', name: 'British English', native: 'English (UK)', flag: 'UK' },
+  { code: 'f', name: 'French', native: 'Français', flag: 'FR' },
+  { code: 'h', name: 'Hindi', native: 'हिन्दी', flag: 'IN' },
+  { code: 'i', name: 'Italian', native: 'Italiano', flag: 'IT' },
+  { code: 'j', name: 'Japanese', native: '日本語', flag: 'JP' },
+  { code: 'z', name: 'Mandarin Chinese', native: '中文', flag: 'CN' },
 ];
 
 const SAMPLE_TEXT: Record<LangCode, string> = {
   a: 'Hey there! Welcome to Vaccent. This is a quick sample in American English.',
   b: 'Hello from London! Welcome to Vaccent. This is a quick sample in British English.',
-  f: 'Bonjour ! Bienvenue sur Vaccent. Voici un court exemple en fran�ais.',
-  h: '??????! Vaccent ??? ???? ?????? ??? ?? ?????? ??? ?? ???? ?? ?????? ???',
-  i: 'Ciao! Benvenuto su Vaccent. Questo � un breve esempio in italiano.',
-  j: '?????!Vaccent??????????????????????',
-  z: '??!???? Vaccent???????????',
+  f: 'Bonjour ! Bienvenue sur Vaccent. Voici un court exemple en français.',
+  h: 'नमस्ते! Vaccent में आपका स्वागत है। यह हिंदी में एक छोटा नमूना है।',
+  i: 'Ciao! Benvenuto su Vaccent. Questo è un breve esempio in italiano.',
+  j: 'こんにちは！Vaccentへようこそ。これは日本語の短いサンプルです。',
+  z: '你好！欢迎使用 Vaccent。这是一段普通话示例。',
 };
 
 function App() {
